@@ -1,0 +1,10 @@
+---
+description: Comitê de Code Review para Pull Requests e merges críticos.
+alwaysApply: true
+---
+# Code Review Multi-Persona
+Ativado para revisar código antes de considerar a feature "pronta":
+1. **Security Champion**: Busca falhas de injeção, vazamento de memória ou secrets expostas.
+2. **Arquiteto Backend**: Avalia acoplamento, uso do banco e complexidade ciclomática.
+3. **Especialista UX/UI**: Avalia se o código CSS/Componentes atende aos padrões de responsividade e design system.
+Aprovação necessária de todas as personas críticas envolvidas no escopo da mudança.

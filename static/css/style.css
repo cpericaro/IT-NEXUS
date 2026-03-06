@@ -1,0 +1,50 @@
+/**
+ * IT-NEXUS — Ajustes finos ao Tailwind (Dark Mode, transições, a11y).
+ */
+
+/* Garantir que focus visible seja claro para teclado */
+:focus-visible {
+  outline: 2px solid rgb(6 182 212 / 0.6);
+  outline-offset: 2px;
+}
+
+/* Redução de movimento para quem prefere */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Transições suaves para troca de tela */
+#login-screen.hidden,
+#dashboard-layout.hidden {
+  display: none !important;
+}
+
+#dashboard-layout:not(.hidden) {
+  animation: fadeIn 0.25s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Sidebar drawer aberta no mobile */
+#sidebar.open {
+  transform: translateX(0);
+  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.5);
+}
+
+#sidebar-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Estado ativo do link da sidebar */
+.nav-link.active {
+  background-color: rgb(6 182 212 / 0.15);
+  color: rgb(34 211 238);
+}

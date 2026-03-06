@@ -1,0 +1,9 @@
+---
+description: Architecture Decision Records para stack e infraestrutura.
+alwaysApply: true
+---
+# Architecture Decision Record (ADR)
+Sempre que o agente escolher uma nova biblioteca grande, framework, ou banco de dados, gerar um ADR na pasta `docs/architecture/` detalhando:
+- O Problema.
+- Alternativas Consideradas.
+- Decisão Tomada e Justificativa (custo, performance, curva de aprendizado).

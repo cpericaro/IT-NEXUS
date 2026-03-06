@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="IT-NEXUS — Portal Corporativo de TI" />
+  <title>IT-NEXUS — Portal de TI</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            surface: { 800: '#1e293b', 900: '#0f172a' },
+            accent: { cyan: '#06b6d4', blue: '#3b82f6' }
+          }
+        }
+      }
+    };
+  </script>
+  <!-- Google Fonts - Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body class="bg-slate-900 text-zinc-100 font-sans antialiased min-h-screen dark">
+  <!-- ========== Tela de Login (exibida quando não autenticado) ========== -->
+  <section id="login-screen" class="min-h-screen flex flex-col items-center justify-center px-4 py-8 transition-opacity duration-300" aria-label="Tela de login">
+    <div class="w-full max-w-md">
+      <!-- Card com leve glassmorphism -->
+      <div class="rounded-2xl bg-slate-800/80 backdrop-blur-sm border border-slate-700/50 shadow-2xl shadow-cyan-500/5 p-8">
+        <div class="text-center mb-8">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-cyan-500/20 text-cyan-400 mb-4">
+            <i class="fas fa-network-wired text-2xl" aria-hidden="true"></i>
+          </div>
+          <h1 class="text-2xl font-bold text-white tracking-tight">IT-NEXUS</h1>
+          <p class="text-sm text-zinc-400 mt-1">Portal Corporativo de TI</p>
+        </div>
+        <form id="login-form" class="space-y-5" novalidate>
+          <div>
+            <label for="login-email" class="block text-sm font-medium text-zinc-300 mb-2">E-mail</label>
+            <input
+              type="email"
+              id="login-email"
+              name="email"
+              autocomplete="email"
+              required
+              placeholder="seu@empresa.com"
+              class="w-full px-4 py-3 rounded-lg bg-slate-700/50 border border-slate-600 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              aria-required="true"
+              aria-invalid="false"
+            />
+            <p id="login-email-error" class="mt-1 text-sm text-red-400 hidden" role="alert"></p>
+          </div>
+          <div>
+            <label for="login-password" class="block text-sm font-medium text-zinc-300 mb-2">Senha</label>
+            <input
+              type="password"
+              id="login-password"
+              name="password"
+              autocomplete="current-password"
+              required
+              placeholder="••••••••"
+              class="w-full px-4 py-3 rounded-lg bg-slate-700/50 border border-slate-600 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              aria-required="true"
+              aria-invalid="false"
+            />
+            <p id="login-password-error" class="mt-1 text-sm text-red-400 hidden" role="alert"></p>
+          </div>
+          <p id="login-form-error" class="text-sm text-red-400 text-center hidden" role="alert"></p>
+          <button
+            type="submit"
+            id="login-submit"
+            class="w-full py-3 px-4 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-offset-2 focus:ring-offset-slate-800 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            aria-busy="false"
+          >
+            <span id="login-submit-text">Entrar</span>
+            <span id="login-spinner" class="hidden" aria-hidden="true">
+              <i class="fas fa-spinner fa-spin"></i>
+            </span>
+          </button>
+        </form>
+      </div>
+      <p class="text-center text-zinc-500 text-sm mt-6">Acesso restrito ao setor de TI</p>
+    </div>
+  </section>
+
+  <!-- ========== Layout Dashboard (exibido após login) ========== -->
+  <div id="dashboard-layout" class="hidden min-h-screen flex flex-col lg:flex-row" aria-hidden="true">
+    <!-- Overlay mobile (fecha o drawer) -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-30 opacity-0 pointer-events-none lg:pointer-events-none lg:opacity-0 transition-opacity duration-200" aria-hidden="true"></div>
+
+    <!-- Sidebar: drawer em mobile, fixa em lg+ -->
+    <aside
+      id="sidebar"
+      class="fixed lg:sticky top-0 left-0 z-40 h-full w-64 -translate-x-full lg:translate-x-0 flex-shrink-0 bg-slate-800/95 lg:bg-slate-800 border-r border-slate-700/50 transition-transform duration-200 ease-out flex flex-col"
+      aria-label="Menu principal"
+    >
+      <div class="flex items-center justify-between h-14 px-4 border-b border-slate-700/50">
+        <span class="font-semibold text-white flex items-center gap-2">
+          <i class="fas fa-network-wired text-cyan-400"></i>
+          IT-NEXUS
+        </span>
+        <button
+          id="sidebar-close"
+          type="button"
+          class="lg:hidden p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-cyan-500"
+          aria-label="Fechar menu"
+        >
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <nav class="flex-1 overflow-y-auto py-4 px-2" aria-label="Módulos">
+        <ul class="space-y-0.5">
+          <li><a href="#/estoque" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-zinc-300 hover:bg-slate-700/50 hover:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500/50 transition-colors" data-route="estoque"><i class="fas fa-boxes w-5 text-center"></i> Estoque</a></li>
+          <li><a href="#/infra" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-zinc-300 hover:bg-slate-700/50 hover:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500/50 transition-colors" data-route="infra"><i class="fas fa-server w-5 text-center"></i> Infraestrutura</a></li>
+          <li><a href="#/kanban" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-zinc-300 hover:bg-slate-700/50 hover:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500/50 transition-colors" data-route="kanban"><i class="fas fa-columns w-5 text-center"></i> Kanban</a></li>
+          <li><a href="#/chat" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-zinc-300 hover:bg-slate-700/50 hover:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500/50 transition-colors" data-route="chat"><i class="fas fa-comments w-5 text-center"></i> Chat</a></li>
+        </ul>
+      </nav>
+      <div class="p-2 border-t border-slate-700/50">
+        <button
+          id="btn-logout"
+          type="button"
+          class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-zinc-400 hover:bg-slate-700/50 hover:text-red-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 transition-colors"
+        >
+          <i class="fas fa-sign-out-alt w-5 text-center"></i>
+          <span>Sair</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Conteúdo principal -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-20 flex items-center h-14 px-4 bg-slate-800/80 backdrop-blur-sm border-b border-slate-700/50">
+        <button
+          id="sidebar-open"
+          type="button"
+          class="lg:hidden mr-3 p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-cyan-500"
+          aria-label="Abrir menu"
+        >
+          <i class="fas fa-bars"></i>
+        </button>
+        <h2 id="page-title" class="text-lg font-semibold text-white">Dashboard</h2>
+        <div class="ml-auto flex items-center gap-2 text-sm text-zinc-400">
+          <span id="user-email"></span>
+          <span id="user-sector" class="px-2 py-0.5 rounded bg-slate-700 text-cyan-400/90"></span>
+        </div>
+      </header>
+      <main id="main-content" class="flex-1 p-4 lg:p-6 overflow-auto" role="main">
+        <div class="rounded-xl bg-slate-800/50 border border-slate-700/50 p-6 text-zinc-400">
+          <p>Bem-vindo ao IT-NEXUS. Use o menu para acessar Estoque, Infraestrutura, Kanban ou Chat.</p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal: Novo Ativo (Estoque) -->
+  <div id="modal-asset" class="fixed inset-0 z-50 hidden" aria-modal="true" aria-labelledby="modal-asset-title" role="dialog">
+    <div class="fixed inset-0 bg-black/60 backdrop-blur-sm" id="modal-asset-backdrop"></div>
+    <div class="fixed inset-0 flex items-center justify-center p-4">
+      <div class="w-full max-w-md rounded-2xl bg-slate-800 border border-slate-600 shadow-2xl max-h-[90vh] overflow-y-auto">
+        <div class="p-6 border-b border-slate-700">
+          <h3 id="modal-asset-title" class="text-lg font-semibold text-white">Novo Ativo</h3>
+        </div>
+        <form id="form-new-asset" class="p-6 space-y-4">
+          <div>
+            <label for="asset-internal_id" class="block text-sm font-medium text-zinc-300 mb-1">Patrimônio (opcional)</label>
+            <input type="text" id="asset-internal_id" name="internal_id" placeholder="Ex: PAT-001" class="w-full px-3 py-2 rounded-lg bg-slate-700 border border-slate-600 text-white placeholder-zinc-500 focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500" />
+          </div>
+          <div>
+            <label for="asset-external_id" class="block text-sm font-medium text-zinc-300 mb-1">MAC / Serial <span class="text-red-400">*</span></label>
+            <input type="text" id="asset-external_id" name="external_id" required placeholder="Ex: AA:BB:CC:DD:EE:FF" class="w-full px-3 py-2 rounded-lg bg-slate-700 border border-slate-600 text-white placeholder-zinc-500 focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500" />
+          </div>
+          <div>
+            <label for="asset-asset_type" class="block text-sm font-medium text-zinc-300 mb-1">Tipo <span class="text-red-400">*</span></label>
+            <select id="asset-asset_type" name="asset_type" required class="w-full px-3 py-2 rounded-lg bg-slate-700 border border-slate-600 text-white focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500">
+              <option value="">Selecione</option>
+              <option value="SWITCH">SWITCH</option>
+              <option value="ACCESS_POINT">ACCESS_POINT</option>
+              <option value="ROUTER">ROUTER</option>
+              <option value="SERVER">SERVER</option>
+            </select>
+          </div>
+          <div>
+            <label for="asset-model" class="block text-sm font-medium text-zinc-300 mb-1">Modelo <span class="text-red-400">*</span></label>
+            <input type="text" id="asset-model" name="model" required placeholder="Ex: U6" class="w-full px-3 py-2 rounded-lg bg-slate-700 border border-slate-600 text-white placeholder-zinc-500 focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500" />
+          </div>
+          <div>
+            <label for="asset-manufacturer" class="block text-sm font-medium text-zinc-300 mb-1">Fabricante <span class="text-red-400">*</span></label>
+            <input type="text" id="asset-manufacturer" name="manufacturer" required placeholder="Ex: Ubiquiti" class="w-full px-3 py-2 rounded-lg bg-slate-700 border border-slate-600 text-white placeholder-zinc-500 focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500" />
+          </div>
+          <div>
+            <label for="asset-status" class="block text-sm font-medium text-zinc-300 mb-1">Status <span class="text-red-400">*</span></label>
+            <select id="asset-status" name="status" required class="w-full px-3 py-2 rounded-lg bg-slate-700 border border-slate-600 text-white focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500">
+              <option value="STOCK">STOCK</option>
+              <option value="IN_USE">IN_USE</option>
+              <option value="MAINTENANCE">MAINTENANCE</option>
+            </select>
+          </div>
+          <div>
+            <label for="asset-sector" class="block text-sm font-medium text-zinc-300 mb-1">Setor <span class="text-red-400">*</span></label>
+            <select id="asset-sector" name="sector" required class="w-full px-3 py-2 rounded-lg bg-slate-700 border border-slate-600 text-white focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500">
+              <option value="NOC">NOC</option>
+              <option value="DEV">DEV</option>
+              <option value="ERP">ERP</option>
+              <option value="ATENDIMENTO">ATENDIMENTO</option>
+            </select>
+          </div>
+          <p id="modal-asset-error" class="text-sm text-red-400 hidden" role="alert"></p>
+          <div class="flex gap-3 pt-2">
+            <button type="button" id="modal-asset-cancel" class="flex-1 py-2 px-4 rounded-lg border border-slate-600 text-zinc-300 hover:bg-slate-700 focus:ring-2 focus:ring-cyan-500/50 transition-colors">Cancelar</button>
+            <button type="submit" id="modal-asset-submit" class="flex-1 py-2 px-4 rounded-lg bg-cyan-500 text-slate-900 font-medium hover:bg-cyan-400 focus:ring-2 focus:ring-cyan-400 focus:ring-offset-2 focus:ring-offset-slate-800 transition-colors disabled:opacity-50">Salvar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/auth.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
